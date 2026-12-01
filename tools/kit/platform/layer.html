@@ -1,0 +1,18 @@
+<!doctype html><html dir="rtl"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+body{background:transparent}
+.frame{position:absolute;left:174px;top:470px;width:732px;height:1300px;border-radius:64px;border:16px solid #0A1D1B;box-shadow:0 0 0 6px #3EE08A,0 40px 80px rgba(0,0,0,.5)}
+.notch{position:absolute;left:465px;top:478px;width:150px;height:30px;background:#0A1D1B;border-radius:0 0 20px 20px}
+.h{top:90px;font-size:104px}
+.sub2{position:absolute;left:60px;right:60px;top:300px;text-align:center;font-weight:900;font-size:52px;color:#FFD84D}
+.demo{position:absolute;bottom:56px;left:0;right:0;text-align:center;color:#9fd0c9;font-weight:700;font-size:28px}
+.lg{position:absolute;top:44px;left:50px;height:70px}
+</style></head><body>
+<div id="bg" class="bg"></div><div id="grid" class="grid"></div>
+<div id="frame"><div class="frame"></div><div class="notch"></div><img class="lg" src="logo-white.png"><div class="demo">تسجيل شاشة من منصّة رُوّاد · حسابات تجريبيّة</div></div>
+<div id="head"><div class="h Z" id="h"></div><div class="sub2" id="s"></div></div>
+<script>
+const q=new URLSearchParams(location.search);const L=q.get('layer');
+if(L==='bg'){document.getElementById('head').remove();}
+else{['bg','grid','frame'].forEach(i=>document.getElementById(i).remove());document.getElementById('h').innerHTML=q.get('h')||'';document.getElementById('s').innerHTML=q.get('s')||'';}
+</script></body></html>
