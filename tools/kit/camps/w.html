@@ -1,0 +1,28 @@
+<!doctype html><html dir="rtl"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><style>
+.lg{position:absolute;top:44px;left:54px;height:70px}
+.h{top:330px;font-size:120px;line-height:1.2}
+.cnt{position:absolute;left:390px;top:900px;width:300px;height:300px;border-radius:50%;border:14px solid #FFD84D;display:flex;align-items:center;justify-content:center;font-family:L;font-weight:900;font-size:170px;color:#FFD84D}
+.ch{position:absolute;left:90px;right:90px;top:760px;background:rgba(10,30,28,.85);border-radius:44px;padding:60px 50px;text-align:center;font-weight:900;font-size:76px;line-height:1.35;border:7px solid #9fd0c9}
+.ch.bad{border-color:#FF5A5A}.ch.good{border-color:#3EE08A}
+.mk2{position:absolute;left:50%;top:1170px;transform:translateX(-50%) rotate(-8deg);width:260px;height:260px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:L;font-weight:900;font-size:180px;color:#0A1D1B}
+.mk2.bad{background:#FF5A5A}.mk2.good{background:#3EE08A}
+.tag{position:absolute;top:560px;left:0;right:0;margin:auto;width:max-content;font-size:44px}
+.en{font-family:L;font-weight:900;direction:ltr;unicode-bidi:isolate;color:#3EE08A}
+.box{position:absolute;left:90px;right:90px;top:760px;background:#FFD84D;color:#14332F;border-radius:40px;padding:40px;text-align:center;font-weight:900;font-size:52px;line-height:1.6}
+.ph{font-family:L;font-weight:900;font-size:86px;direction:ltr;display:inline-block}
+.ways{position:absolute;left:90px;right:90px;top:1200px;display:flex;flex-direction:column;gap:24px}
+.way{border:5px solid #3EE08A;border-radius:30px;padding:24px 34px;font-weight:700;font-size:46px;background:rgba(10,30,28,.85);text-align:center}
+.loc{position:absolute;bottom:90px;right:0;left:0;text-align:center;font-weight:700;font-size:42px;color:#9fd0c9}
+</style></head><body><div class="bg"></div><div class="grid"></div><img class="lg" src="logo-white.png"><div id="c"></div>
+<script>
+const q=new URLSearchParams(location.search),n=q.get('s'),m=q.get('m')==='1';
+const opt=(i,t,c)=>`<div class="tag">${i}/3</div><div class="h Z" style="top:250px;font-size:96px">بعطلة الشتا<br><span class="y">ابنك…</span></div><div class="ch ${m?c:''}">${t}</div>${m?`<div class="mk2 ${c}">${c==='good'?'✓':'✗'}</div>`:''}`;
+const S={
+1:`<div class="h Z">عطلة الشتا جاية…<br><span class="y">ابنك وين<br>رح يكون؟</span></div><div class="cnt">${q.get('c')||3}</div>`,
+2:opt(1,'نايم<br>لحد الظهر','bad'),
+3:opt(2,'عالتلفون<br>من الصبح للمسا','bad'),
+4:opt(3,'بمخيمات وورشات<br><span class="y">رُوّاد</span>','good'),
+5:`<div class="h Z" style="top:300px">ومنهم:<br><span class="y">مخيم الإنجليزي</span></div><div class="ch good" style="top:900px"><span class="en" style="font-size:96px">English Passport</span><br><span style="font-size:52px">جواز سفر، 12 محطة، ومحاكي حوار عالمنصة</span></div>`,
+6:`<div class="h Z" style="top:200px">مخيمات وورشات<br><span class="y">عطلة الشتا</span></div><div class="box">للبرنامج والأعمار والأسعار<br>ابعتولنا «مخيم» عالواتساب<br><span class="ph">054-6111668</span></div><div class="ways"><div class="way">أو سجّلوا من رابط منصّة رُوّاد</div><div class="way">أو بالمعهد</div></div><div class="loc">معهد رُوّاد · دبورية</div>`};
+document.getElementById('c').innerHTML=S[n];
+</script></body></html>

@@ -1,0 +1,54 @@
+<!doctype html><html dir="rtl"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><style>
+body{height:1350px}
+.lg{position:absolute;top:44px;left:54px;height:64px}
+.pg{position:absolute;top:56px;right:60px;font-family:L;font-weight:900;font-size:32px;color:#9fd0c9;direction:ltr}
+.h{top:150px;font-size:92px}
+.kk{position:absolute;right:70px;left:70px;top:430px;display:flex;flex-direction:column;gap:26px}
+.rw{background:rgba(10,30,28,.82);border:5px solid #3EE08A;border-radius:32px;padding:24px 34px;font-weight:700;font-size:40px;line-height:1.45}
+.rw b{color:#FFD84D;font-weight:900}
+.en{font-family:L;font-weight:900;direction:ltr;unicode-bidi:isolate;color:#3EE08A}
+.sw{position:absolute;bottom:60px;left:60px;font-weight:900;font-size:38px;color:#FFD84D}
+.chips{display:flex;flex-wrap:wrap;gap:16px;justify-content:center}
+.chip{background:#FFD84D;color:#14332F;border-radius:999px;padding:12px 28px;font-family:L;font-weight:900;font-size:34px;direction:ltr}
+.pp{position:absolute;left:330px;top:640px;width:420px;height:560px;border-radius:36px;background:linear-gradient(160deg,#1d3f73,#2b5fa8);box-shadow:0 16px 0 #142c52,0 40px 80px rgba(0,0,0,.5);transform:rotate(-5deg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;color:#f6f1e3}
+.pp .em{width:150px;height:150px;border-radius:50%;border:9px solid #FFD84D;display:flex;align-items:center;justify-content:center;font-family:L;font-weight:900;font-size:56px;color:#FFD84D}
+.pp .t1{font-family:L;font-weight:900;font-size:50px;letter-spacing:4px;direction:ltr}.pp .t2{font-family:L;font-weight:900;font-size:30px;letter-spacing:7px;color:#FFD84D;direction:ltr}
+.sub{top:470px;font-size:46px}
+.box{position:absolute;left:90px;right:90px;top:470px;background:#FFD84D;color:#14332F;border-radius:40px;padding:34px;text-align:center;font-weight:900;font-size:44px;line-height:1.6}
+.ph{font-family:L;font-weight:900;font-size:74px;direction:ltr;display:inline-block}
+.ways{position:absolute;left:90px;right:90px;top:830px;display:flex;flex-direction:column;gap:20px}
+.way{border:4px solid #3EE08A;border-radius:28px;padding:20px 30px;font-weight:700;font-size:40px;background:rgba(10,30,28,.82)}
+.loc{position:absolute;bottom:60px;right:0;left:0;text-align:center;font-weight:700;font-size:36px;color:#9fd0c9}
+</style></head><body><div class="bg"></div><div class="grid"></div><img class="lg" src="logo-white.png">
+<div id="c"></div>
+<script>
+const S={
+1:`<div class="h Z">ابنك بيعرف القواعد…<br><span class="y">بس بيستحي يحكي؟</span></div>
+<div class="pp"><div class="em">EP</div><div class="t1">PASSPORT</div><div class="t2">ENGLISH · L1</div></div>
+<div class="sw">اسحبوا →</div>`,
+2:`<div class="h Z">أول خطوة:<br><span class="y">وين مستواه؟</span></div>
+<div class="kk"><div class="rw">امتحان تحديد مستوى عالمنصة: <b>بيسمع وبيختار</b></div>
+<div class="rw">ومقابلة قصيرة مع المعلّمة</div>
+<div class="rw">وبعدها مستواه: <b>أساسي</b> أو <b>تحدّي</b>، وكل واحد بيشتغل على قدّه</div></div><div class="sw">اسحبوا →</div>`,
+3:`<div class="h Z">12 محطة<br><span class="y">من الحياة الحقيقية</span></div>
+<div class="kk" style="top:470px"><div class="chips"><span class="chip">Hello World</span><span class="chip">Food Lab</span><span class="chip">City Quest</span><span class="chip">Shopping</span><span class="chip">Story Time</span><span class="chip">Airport</span><span class="chip">Help!</span><span class="chip">Show Time</span></div>
+<div class="rw">بكل محطة مهمة بيعملها بالصف: يطلب أكل بمطعم تمثيلي، يدلّ صاحبه عالطريق، يحلّ مشكلة بالمطار…</div></div><div class="sw">اسحبوا →</div>`,
+4:`<div class="h Z">بيحكي…<br><span class="y">حتى من البيت</span></div>
+<div class="kk"><div class="rw">مهمة صوتية بكل محطة: بيسجّل صوته عالمنصة</div>
+<div class="rw">المعلّمة بتسمع وبتقيّم: <b>الطلاقة · المفردات · النطق · الثقة</b></div>
+<div class="rw">ومحاكي حوار: إذا غلط، بيعرف ليش وبيكمّل</div></div><div class="sw">اسحبوا →</div>`,
+5:`<div class="h Z">جواز، أختام،<br><span class="y">وسباق فرق</span></div>
+<div class="kk"><div class="rw">ختم على الجواز بكل محطة بيخلّصها</div>
+<div class="rw">نقاط ورُتب: <b>مستكشف ← مسافر ← متحدّث ← سفير</b></div>
+<div class="rw">4 فرق بتتسابق: <span class="en">London · New York · Sydney · Toronto</span></div></div><div class="sw">اسحبوا →</div>`,
+6:`<div class="h Z">وإنتو؟<br><span class="y">بتسمعوا الفرق</span></div>
+<div class="kk"><div class="rw">تقرير أسبوعي: الأختام والنقاط وملاحظة المعلّمة مترجمة بالعربي</div>
+<div class="rw">تسجيل صوته بالأول، وبالنص، وبالآخر… بتسمعوا كيف تغيّر</div>
+<div class="rw">بالآخر: حفل تخرّج، شهادة، وجواز مختوم</div></div><div class="sw">اسحبوا →</div>`,
+7:`<div class="h Z" style="top:140px"><span class="en" style="color:#3EE08A;font-size:70px">English Passport</span><br>مخيم الإنجليزي <span class="y">برُوّاد</span></div>
+<div class="box">سجّلوا هسا عالواتساب<br><span class="ph">054-6111668</span></div>
+<div class="ways"><div class="way">أو من رابط منصّة رُوّاد</div><div class="way">أو بالمعهد</div></div>
+<div class="loc">معهد رُوّاد · دبورية</div>`};
+const n=new URLSearchParams(location.search).get('s')||1;document.getElementById('c').innerHTML=S[n];
+document.querySelector('.pg')||document.body.insertAdjacentHTML('beforeend',`<div class="pg">${n}/7</div>`);
+</script></body></html>
