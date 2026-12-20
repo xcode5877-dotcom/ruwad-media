@@ -1,0 +1,74 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Lalezar;src:url(lalezar-arabic-400-normal.woff2)}
+@font-face{font-family:Rubik;font-weight:500;src:url(rubik-arabic-500-normal.woff2)}
+@font-face{font-family:Rubik;font-weight:700;src:url(rubik-arabic-700-normal.woff2)}
+@font-face{font-family:Rubik;font-weight:900;src:url(rubik-arabic-900-normal.woff2)}
+@font-face{font-family:RubikL;font-weight:900;src:url(rubik-latin-900-normal.woff2)}
+html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hidden}
+.s{position:absolute;inset:0;display:none}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:RubikL,Rubik}
+/* lab tag: the signature of this camp series */
+.tag{position:absolute;right:70px;top:230px;display:flex;align-items:center;gap:22px}
+.num{font-family:RubikL;font-weight:900;font-size:44px;color:#1A433F;background:#FFD84D;border-radius:18px;padding:6px 20px 10px}
+.bar{position:absolute;left:0;right:0;bottom:0;height:820px;background:linear-gradient(to top,rgba(10,30,28,.96) 0,rgba(10,30,28,.82) 45%,rgba(10,30,28,0) 100%)}
+.h{position:absolute;right:70px;left:70px;bottom:440px;font-family:Lalezar;font-size:150px;line-height:1.05;color:#fff;text-shadow:0 6px 30px rgba(0,0,0,.45)}
+.h em{font-style:normal;color:#FFD84D}
+.sub{position:absolute;right:70px;left:70px;bottom:320px;font-family:Rubik;font-weight:700;font-size:54px;color:#e9f5f2}
+.sub b{color:#3EE08A;font-weight:900}
+.logo{position:absolute;left:60px;top:200px;width:170px;opacity:.95}
+.dots{position:absolute;right:70px;bottom:250px;display:flex;gap:14px}
+.dots i{width:26px;height:10px;border-radius:5px;background:rgba(255,255,255,.35)}
+.dots i.on{background:#FFD84D;width:70px}
+/* hook */
+.hk1{position:absolute;right:70px;left:70px;bottom:640px;font-family:Lalezar;font-size:190px;line-height:1;color:#FFD84D;text-shadow:0 8px 40px rgba(0,0,0,.55)}
+.hk2{position:absolute;right:70px;left:70px;bottom:380px;font-family:Lalezar;font-size:128px;line-height:1.1;color:#fff;text-shadow:0 6px 30px rgba(0,0,0,.5)}
+.hk2 em{font-style:normal;color:#3EE08A}
+/* end card */
+#end,#end2{background:#1A433F}
+#end .grid,#end2 .grid{position:absolute;inset:0;background-image:linear-gradient(rgba(62,224,138,.07) 2px,transparent 2px),linear-gradient(90deg,rgba(62,224,138,.07) 2px,transparent 2px);background-size:90px 90px}
+#end .lg,#end2 .lg{position:absolute;top:210px;left:50%;transform:translateX(-50%);width:300px}
+#end .t1,#end2 .t1{position:absolute;top:520px;width:100%;text-align:center;font-family:Lalezar;font-size:170px;color:#FFD84D;line-height:1}
+#end .t2,#end2 .t2{position:absolute;top:740px;width:100%;text-align:center;font-family:Rubik;font-weight:900;font-size:96px;color:#fff}
+#end .t3,#end2 .t3{position:absolute;top:880px;width:100%;text-align:center;font-family:Rubik;font-weight:700;font-size:54px;color:#cfe7e2}
+#end .chips,#end2 .chips{position:absolute;top:990px;width:100%;display:flex;justify-content:center;gap:18px;flex-wrap:wrap;padding:0 60px;box-sizing:border-box}
+#end .chips span,#end2 .chips span{font-family:Rubik;font-weight:700;font-size:40px;color:#1A433F;background:#3EE08A;border-radius:40px;padding:10px 28px}
+#end .cta,#end2 .cta{position:absolute;top:1250px;left:90px;right:90px;background:#FFD84D;border-radius:36px;padding:34px 20px;text-align:center}
+#end .cta .a,#end2 .cta .a{font-family:Rubik;font-weight:900;font-size:60px;color:#1A433F}
+#end .cta .b,#end2 .cta .b{font-family:RubikL;font-weight:900;font-size:104px;color:#1A433F;line-height:1.1}
+#end .loc,#end2 .loc{position:absolute;top:1580px;width:100%;text-align:center;font-family:Rubik;font-weight:700;font-size:50px;color:#fff}
+.clock{position:absolute;right:70px;font-family:RubikL;font-weight:900;font-size:120px;line-height:1;color:#1A433F;background:#FFD84D;border-radius:26px;padding:14px 34px 22px;direction:ltr}
+.clock.cold{background:#cfd8e3;color:#2a3440}
+.wow{position:absolute;right:70px;left:70px;bottom:440px;font-family:Lalezar;font-size:140px;line-height:1.05;color:#fff;text-shadow:0 6px 30px rgba(0,0,0,.6)}
+.wow em{font-style:normal;color:#FFD84D}
+.bar2{position:absolute;left:0;right:0;bottom:0;height:900px;background:linear-gradient(to top,rgba(10,30,28,.95) 0,rgba(10,30,28,.75) 45%,rgba(10,30,28,0) 100%)}
+#end2 .t0{position:absolute;top:470px;width:100%;text-align:center;font-family:Lalezar;font-size:92px;line-height:1.15;color:#fff}
+#end2 .t0 em{font-style:normal;color:#3EE08A}
+#end2 .t1{top:720px;font-size:130px}
+#end2 .t2{top:880px;font-size:84px}
+#end2 .t3{top:1000px}
+#end2 .chips{top:1090px}
+#end2 .cta{top:1290px}
+#end2 .loc{top:1610px}
+</style></head><body>
+<div class="s" id="h1"><img class="logo" src="logo-light.png"><div class="bar2"></div>
+ <div class="clock cold" style="bottom:760px">12:00</div>
+ <div class="wow">العطلة<br><em>لسا نايمة؟</em></div></div>
+<div class="s" id="h2"><img class="logo" src="logo-light.png"><div class="bar2"></div>
+ <div class="clock" style="bottom:760px">10:00</div>
+ <div class="wow">نفس الولد<br><em>صاحي عالتجربة</em></div></div>
+<div class="s" id="h3"><img class="logo" src="logo-light.png"><div class="bar2"></div><div class="wow">دخان <em>ملوّن</em></div></div>
+<div class="s" id="h4"><img class="logo" src="logo-light.png"><div class="bar2"></div><div class="wow">اللون <em>بيتغيّر</em><br>قدامهم</div></div>
+<div class="s" id="h5"><img class="logo" src="logo-light.png"><div class="bar2"></div><div class="wow">مغناطيس…<br>وإشي <em>طاير</em></div></div>
+<div class="s" id="h6"><img class="logo" src="logo-light.png"><div class="bar2"></div><div class="wow">والروبوت <em>صحي</em></div>
+ <div class="sub" style="font-size:46px"><b class="ltr">micro:bit</b> للابتدائي · <b class="ltr">Arduino</b> للإعدادي</div></div>
+<div class="s" id="end2"><div class="grid"></div><img class="lg" src="logo-light.png">
+ <div class="t0">عقلهم شغّال بالعطلة<br><em>وإنتو مرتاحين</em></div>
+ <div class="t1">مخيم الشتا</div>
+ <div class="t2"><span class="ltr">28/12 – 6/1</span></div>
+ <div class="t3">ابتدائي وإعدادي</div>
+ <div class="chips"><span>كيمياء</span><span>فيزياء</span><span>روبوتات</span><span>AI</span><span>تحديات</span></div>
+ <div class="cta"><div class="a">سجّلوا هسا عالواتساب</div><div class="b">0546111668</div></div>
+ <div class="loc">معهد رُوّاد · دبورية</div></div>
+<script>const id=new URLSearchParams(location.search).get('s');document.getElementById(id).style.display='block';</script>
+</body></html>

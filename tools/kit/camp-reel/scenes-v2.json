@@ -1,0 +1,17 @@
+{"xfade":0.16,"scenes":[
+{"bg":"/home/claude/ruwad-media/camps/winter-2026/lab/v2/raw-01.jpg","dur":2.6,"move":"in","focus":[0.45,0.35],"parallax":0.72,"grade":"cold","overlay":"/tmp/claude-0/-home-claude/df01eae0-0a14-5f14-b274-122c9fe29b91/scratchpad/reel2/ov2-h1.png","text_at":0.0,
+ "fx":[{"type":"rain","box":[0.12,0.0,0.45,0.18]},{"type":"glow","pts":[[0.55,0.53]],"color":"#9fd3ff","r":0.03,"start":0.0,"mode":"slow"}]},
+{"bg":"/home/claude/ruwad-media/camps/winter-2026/lab/v2/raw-02.jpg","dur":2.5,"move":"punch","focus":[0.55,0.3],"parallax":0.75,"flash":0.0,"overlay":"/tmp/claude-0/-home-claude/df01eae0-0a14-5f14-b274-122c9fe29b91/scratchpad/reel2/ov2-h2.png","text_at":0.25,"whip":1,
+ "grow":[{"box":[0.55,0.12,0.8,0.6],"start":0.05,"dur":0.9,"to":1.22}],
+ "fx":[{"type":"smoke","x":0.67,"y":0.06,"colors":["#ff2fb3","#b6ff3e"],"start":0.3,"rate":18,"rise":120},{"type":"bubbles","x":0.66,"y":0.56,"width":0.12,"color":"#ffd1f0"},{"type":"foam","x":0.66,"y":0.58,"height":0.12,"width":0.1,"start":0.15,"colors":["#ff2fb3","#b6ff3e"]}]},
+{"bg":"/home/claude/ruwad-media/camps/winter-2026/lab/v2/raw-03.jpg","dur":1.7,"move":"in","focus":[0.5,0.3],"parallax":0.8,"overlay":"/tmp/claude-0/-home-claude/df01eae0-0a14-5f14-b274-122c9fe29b91/scratchpad/reel2/ov2-h3.png","whip":-1,
+ "fx":[{"type":"smoke","x":0.5,"y":0.3,"colors":["#ff2fb3","#b6ff3e","#ff2fb3"],"start":0.0,"rate":26,"rise":170},{"type":"bubbles","x":0.5,"y":0.42,"width":0.12,"color":"#e8ffd0"}]},
+{"bg":"/home/claude/ruwad-media/camps/winter-2026/lab/v2/raw-04.jpg","dur":1.7,"move":"in","focus":[0.55,0.4],"parallax":0.8,"overlay":"/tmp/claude-0/-home-claude/df01eae0-0a14-5f14-b274-122c9fe29b91/scratchpad/reel2/ov2-h4.png","whip":1,
+ "fx":[{"type":"glow","pts":[[0.555,0.56]],"color":"#ff2fb3","r":0.09,"start":0.2,"mode":"slow"},{"type":"bubbles","x":0.555,"y":0.6,"width":0.1,"color":"#ffd1f0"}]},
+{"bg":"/home/claude/ruwad-media/camps/winter-2026/lab/v2/raw-05.jpg","dur":1.7,"move":"in","focus":[0.52,0.38],"parallax":0.8,"overlay":"/tmp/claude-0/-home-claude/df01eae0-0a14-5f14-b274-122c9fe29b91/scratchpad/reel2/ov2-h5.png","whip":-1,
+ "grow":[{"box":[0.45,0.36,0.6,0.5],"start":0.1,"dur":0.6,"to":1.08}],
+ "fx":[{"type":"glow","pts":[[0.52,0.5]],"color":"#6fe7ff","r":0.05,"start":0.1,"mode":"slow"},{"type":"sparks","x":0.52,"y":0.46,"color":"#bff4ff","start":0.2}]},
+{"bg":"/home/claude/ruwad-media/camps/winter-2026/lab/v2/raw-06.jpg","dur":1.9,"move":"in","focus":[0.6,0.35],"parallax":0.8,"overlay":"/tmp/claude-0/-home-claude/df01eae0-0a14-5f14-b274-122c9fe29b91/scratchpad/reel2/ov2-h6.png","whip":1,
+ "fx":[{"type":"glow","pts":[[0.632,0.357],[0.69,0.357]],"color":"#3ee08a","r":0.022,"start":0.45,"mode":"on"},{"type":"sparks","x":0.66,"y":0.34,"color":"#3ee08a","start":0.5}]},
+{"card":"/tmp/claude-0/-home-claude/df01eae0-0a14-5f14-b274-122c9fe29b91/scratchpad/reel2/ov2-end2.png","dur":3.6}
+]}
