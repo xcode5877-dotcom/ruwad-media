@@ -1,0 +1,23 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><style>
+body{width:1080px;height:1350px}.Z{font-family:Z,L}
+.ph{position:absolute;left:0;top:-150px;width:1080px;height:1620px;object-fit:cover}
+.fd{position:absolute;left:0;right:0;bottom:0;height:680px;background:linear-gradient(rgba(20,51,47,0),rgba(20,51,47,.9) 38%,#14332F 62%)}
+.tx{position:absolute;right:70px;left:70px;bottom:140px}.tx .Z{font-size:104px;line-height:1.08}.tx p{font-weight:700;font-size:40px;line-height:1.4;margin-top:14px;color:#e6f4f1}
+.lg{position:absolute;right:70px;bottom:54px;width:104px}.ad{position:absolute;left:70px;bottom:62px;font-weight:700;font-size:28px;color:#9fd0c9}
+.ar{position:absolute;left:0;right:0;bottom:62px;display:flex;gap:16px;justify-content:center;align-items:center;font-weight:900;font-size:36px;color:#FFD84D}
+.t{position:absolute;top:56px;right:60px}.pg{position:absolute;top:60px;left:60px;font-family:L;font-weight:900;font-size:34px;direction:ltr;color:#fff;text-shadow:0 2px 10px #000}
+.cta{margin-top:26px;background:#FFD84D;color:#14332F;border-radius:32px;text-align:center;padding:20px;font-weight:900;font-size:46px}.cta span{display:block;font-family:L;font-size:88px;line-height:1.1;direction:ltr}
+</style></head><body><script>
+const R='/home/claude/ruwad-media/camps/winter-2026/lab/raw-all/',L=s=>`<span class="ltr">${s}</span>`;
+const S=[['c1','مخيم الشتا','عطلة الشتا؟<br><span class="y">الأولاد بالمختبر</span>','10 أيام بدل الكنباية والتلفون. اسحبوا وشوفوا شو بيعملوا.'],
+['c2','كيمياء','التجربة <span class="y">بتفوّر</span><br>قدّامهم','بركان، فوم، وملفوف بيغيّر لونه. بنظارات وكفوف.'],
+['c3','فيزياء','الفكرة <span class="y">بتضوي</span><br>بإيديهم','كهربا ساكنة، مغناطيس بلا لمس، ودوائر بتضوي.'],
+['c4','روبوتات','الروبوت بيسمع<br><span class="y">كلامهم</span>',`${L('micro:bit')} للابتدائي، و${L('Arduino')} للإعدادي.`],
+['c5','ذكاء اصطناعي','هِن بيعلّموا<br><span class="y">الكمبيوتر</span>',`بيورّوه صور، وبيكتشفوا شو بيعرف ووين بيغلط.`],
+['c6','تحديات','فريق ضد فريق<br><span class="y">ولغز ورا لغز</span>','نقاط من كل يوم، والفايز بيبيّن بالآخر.'],
+['c7','28/12 – 6/1','محلّ ابنكم<br><span class="y">بالمختبر</span>','ابتدائي وإعدادي · معهد رُوّاد · دبورية']];
+S[0][3]=S[0][3].replace('10 أيام بدل','بدل');
+const i=+new URLSearchParams(location.search).get('s')-1,[p,t,h,d]=S[i];
+document.body.innerHTML=`<img class="ph" src="${R+p}.jpg"><div class="fd"></div><div class="t"><span class="tag" style="font-size:36px">${i==6?L(t):t}</span></div><div class="pg">${i+1}/7</div>
+<div class="tx"><div class="Z">${h}</div><p>${d}</p>${i==6?'<div class="cta">سجّلوا هسا عالواتساب<span>0546111668</span></div>':''}</div><img class="lg" src="logo-white.png"><div class="ad">${i==6?'':'معهد رُوّاد · دبورية'}</div>${i<6?'<div class="ar">اسحبوا <svg width="70" height="30" viewBox="0 0 70 30"><path d="M4 15H60M46 4l16 11-16 11" fill="none" stroke="#FFD84D" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>':''}`;
+</script></body></html>

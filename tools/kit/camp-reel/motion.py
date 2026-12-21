@@ -1,5 +1,6 @@
 # Ruwad camp reel v2 «عطلتين»: stills that actually move.
 # Per scene: Ken Burns + 2-layer parallax, procedural foam / smoke / bubbles / sparks / glow / rain, caption pop-in.
+# 21/12: whip direction fixed (used to leave black bars mid-transition); timed 'overlays' list added.
 # Usage: motion.py SCENES.json OUT.mp4   (frames piped to ffmpeg; 30 fps, 1080x1920)
 import json, sys, math, subprocess
 import numpy as np
@@ -181,6 +182,10 @@ def frame(si, t):
     if ov:
         tl = text_layer(ov, t, sc.get('text_at', 0.15))
         if tl: img = img.convert('RGBA'); img.alpha_composite(tl); img = img.convert('RGB')
+    for o in sc.get('overlays', []):   # extra timed layers: {"p":png,"at":s,"to":s}
+        if o['at'] <= t < o.get('to', 99):
+            tl = text_layer(o['p'], t, o['at'])
+            if tl: img = img.convert('RGBA'); img.alpha_composite(tl); img = img.convert('RGB')
     if sc.get('grade') == 'cold':
         img = Image.blend(img, ImageChops.multiply(img, Image.new('RGB', (W, H), (190, 205, 225))), 0.55)
     return img
@@ -194,8 +199,8 @@ for si, (sc, *_r) in enumerate(scenes):
         if si + 1 < len(scenes) and t > sc['dur'] - XF:
             k = (t - (sc['dur'] - XF)) / XF; nxt = frame(si + 1, 0)
             off = int(W * ease(k)); dirn = scenes[si + 1][0].get('whip', 1)
-            a = img.transform((W, H), Image.AFFINE, (1, 0, -off * dirn, 0, 1, 0)).filter(ImageFilter.BoxBlur(18 * math.sin(k * math.pi)))
-            b = nxt.transform((W, H), Image.AFFINE, (1, 0, (W - off) * dirn, 0, 1, 0)).filter(ImageFilter.BoxBlur(18 * math.sin(k * math.pi)))
+            a = img.transform((W, H), Image.AFFINE, (1, 0, off * dirn, 0, 1, 0)).filter(ImageFilter.BoxBlur(18 * math.sin(k * math.pi)))
+            b = nxt.transform((W, H), Image.AFFINE, (1, 0, -(W - off) * dirn, 0, 1, 0)).filter(ImageFilter.BoxBlur(18 * math.sin(k * math.pi)))
             c = Image.new('RGB', (W, H)); c.paste(a, (0, 0));
             mask = Image.new('L', (W, H), 0); ImageDraw.Draw(mask).rectangle(((W - off) if dirn > 0 else 0, 0, W if dirn > 0 else off, H), fill=255)
             c = Image.composite(b, a, mask); img = c
