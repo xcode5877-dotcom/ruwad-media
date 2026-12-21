@@ -14,8 +14,8 @@ R={
  sc('b2.jpg',2.3,'a2',move='punch',focus=[.52,.35],flash=0,whip=1,text_at=.15,grow=[dict(box=[.24,.36,.45,.57],start=0,dur=.7,to=1.3),dict(box=[.42,.3,.62,.57],start=.12,dur=.8,to=1.32),dict(box=[.59,.38,.79,.57],start=.25,dur=.7,to=1.3)],
    fx=[fx('sparks',.35,.4,color='#ffb3e2',start=0),fx('sparks',.52,.34,color='#bfe9ff',start=.1),fx('sparks',.68,.42,color='#fff3a0',start=.2),fx('bubbles',.52,.5,width=.4,color='#ffffff')]),
  sc('b1.jpg',2.5,'a3',move='in',focus=[.52,.4],whip=-1,grow=[dict(box=[.36,.3,.74,.56],start=0,dur=1.2,to=1.16)],fx=[fx('bubbles',.54,.45,width=.25,color='#fff6c0'),fx('smoke',.54,.3,colors=['#fff3a0','#ffffff'],start=.1,rate=9,rise=110)]),
- sc('c3.jpg',2.4,'a4',move='pan',focus=[.6,.45],whip=1,fx=[glow([[.66,.53]],'#ffffff',.035,.1,'slow'),glow([[.235,.515],[.37,.515]],'#ffc766',.03,.5,'slow'),fx('sparks',.68,.54,color='#ffffff',start=.3)]),
- sc('c2.jpg',2.1,'a5',move='out',focus=[.45,.4],whip=-1,fx=[fx('bubbles',.4,.45,width=.12,color='#d8ffd0')]),
+ sc('c2.jpg',2.4,'a4',move='pan',focus=[.6,.42],whip=1,fx=[glow([[.755,.55]],'#b04dff',.05,.2,'slow'),glow([[.215,.45]],'#ff4d4d',.03,.6,'slow'),fx('bubbles',.4,.45,width=.12,color='#d8ffd0')]),
+ sc('c1.jpg',2.1,'a5',move='out',focus=[.45,.4],whip=-1,grow=[dict(box=[.36,.42,.6,.62],start=0,dur=.8,to=1.12)],fx=[fx('bubbles',.48,.5,width=.16,color='#d8ffd0')]),
  dict(card=O+'ae.png',dur=3.4)],
  sfx=[('beep3',0),('pour',0,.2),('boom',1,0),('fizz',1,.05),('fizz',2,.1),('shim',3,.3),('fizz',4,.1)]),
 'mission':dict(scenes=[
@@ -30,8 +30,8 @@ R={
  sc('a6.jpg',3.0,'c1',move='in',focus=[.6,.4],text_at=.05,overlays=[dict(p=O+'c1b.png',at=1.3)],fx=[glow([[.28,.375],[.345,.375]],r=.016,start=.2)]),
  sc('c1.jpg',1.9,'c2',move='punch',focus=[.45,.4],flash=0,whip=1,grow=[dict(box=[.36,.42,.6,.62],start=0,dur=.8,to=1.15)],fx=[fx('bubbles',.48,.5,width=.16,color='#d8ffd0')]),
  sc('b2.jpg',1.9,'c3',move='in',focus=[.52,.38],whip=-1,fx=[fx('bubbles',.52,.45,width=.4,color='#ffffff')],grow=[dict(box=[.24,.3,.8,.57],start=0,dur=1,to=1.1)]),
- sc('c5.jpg',1.9,'c4',move='in',focus=[.45,.35],whip=1,fx=[glow([[.54,.2]],'#3ee08a',.03,.4)]),
- sc('b4.jpg',1.9,'c5',move='pan',focus=[.4,.42],whip=-1,fx=[glow([[.38,.52]],'#ffd84d',.02,.3)]),
+ sc('h6.jpg',1.9,'c4',move='in',focus=[.6,.35],whip=1,fx=[glow([[.632,.357],[.69,.357]],'#3ee08a',.022,.35)]),
+ sc('a2.jpg',1.9,'c5',move='punch',focus=[.5,.42],whip=-1,fx=[glow([[.5,.42],[.61,.42]],r=.035,start=.3)]),
  sc('b6.jpg',1.9,'c6',move='in',focus=[.5,.42],whip=1,fx=[glow([[.5,.55],[.62,.5],[.36,.53]],'#ffd84d',.022,.2,'slow'),fx('sparks',.5,.5,color='#ffd84d',start=.3)]),
  dict(card=O+'ce.png',dur=3.6)],
  sfx=[('msg',0,.05),('msg',0,1.3),('fizz',1,0),('msg',2,.3),('msg',3,.3),('beeps',3,.6),('msg',4,.3),('chirp',4,.6),('msg',5,.3),('ding',5,.6)]),
@@ -42,7 +42,8 @@ if name=='holidays':
         if 'bg' in s: s['bg']=root+'/camps/winter-2026/lab/v2/'+os.path.basename(s['bg'])
         for k in ('overlay','card'):
             if k in s: s[k]=W+'/ov2/'+os.path.basename(s[k]).replace('ov2-','')
-    R[name]=dict(scenes=j['scenes'],sfx=None)
+    del j['scenes'][2]   # coloured smoke is not in the 5-day programme
+    R[name]=dict(scenes=j['scenes'],sfx=[('rain',0,0),('buzz',0,.6),('buzz',0,1.6),('boom',1,0),('fizz',1,.05),('pour',2,.05),('shim',2,.6),('hum',3,.05),('zap',3,.3),('chirp',4,.45),('beeps',4,.85)])
 c=R[name]; js=f'{W}/{name}.json'; json.dump(dict(xfade=.17,scenes=c['scenes']),open(js,'w')); v=f'{W}/{name}-v.mp4'
 if '--audio' not in sys.argv: subprocess.run([sys.executable,here+'/motion.py',js,v],check=True)
 J=v+'.json'; sfx=f'{W}/{name}-sfx.wav'
@@ -60,7 +61,7 @@ else:
         if k=='beep3':
             for n in range(3): add(tone(740,.22,9),n,.7); add(g['thump'](),n,.5)
             add(tone(1480,.3,8),2.75,.35)
-        else: add(dict(pour=g['pour'],boom=boom,fizz=lambda:g['fizz'](1.6),shim=g['shimmer'],stamp=stamp,beeps=g['beeps'],zap=g['zap'],ding=g['ding'],chirp=g['chirp'],msg=msg)[k](),t,.95)
+        else: add(dict(rain=lambda:g['rain'](cuts[0])*.6,buzz=g['buzz'],hum=g['hum'],pour=g['pour'],boom=boom,fizz=lambda:g['fizz'](1.6),shim=g['shimmer'],stamp=stamp,beeps=g['beeps'],zap=g['zap'],ding=g['ding'],chirp=g['chirp'],msg=msg)[k](),t,.95)
     add(g['ding'](),cuts[-1]+.25,1); add(g['ding'](2093),cuts[-1]+.45,.6)
     o=g['out'][:int(SR*g['DUR'])]; o=o/np.max(np.abs(o))*.89
     w=wave.open(sfx,'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((o*32767).astype('<i2').tobytes()); w.close()

@@ -5,7 +5,7 @@ def q(id,tag,h,art,opts):
 def a(id,h,art,card,ask):
     return f'<div class="slide" id="{id}2"><div class="top" style="top:170px"><span class="tag">الجواب</span><span class="num">2/3</span></div><div class="h Z" style="top:260px;font-size:100px">{h}</div>{art}<div class="card" style="top:1130px;text-align:center;font-size:44px">{card}</div><div class="sub" style="top:1530px;color:#FFD84D;font-weight:900;font-size:50px">{ask}</div></div>'
 def c(id,big,line,bg):
-    return f'<div class="slide" id="{id}3"><img class="ph" src="{R}/{bg}"><div class="fd"></div><img src="logo-white.png" style="position:absolute;left:60px;top:170px;width:170px"><div class="h Z" style="top:940px;font-size:150px;line-height:1.05">{big}</div><div class="sub" style="top:1165px;font-size:48px">{line}<br><b class="y">مخيم الشتا <span class="ltr">28/12 – 6/1</span></b> · ابتدائي وإعدادي</div><div class="cta">سجّلوا هسا عالواتساب<span>0546111668</span></div><div class="sub" style="top:1645px;font-size:40px">معهد رُوّاد · دبورية</div></div>'
+    return f'<div class="slide" id="{id}3"><img class="ph" src="{R}/{bg}"><div class="fd"></div><img src="logo-white.png" style="position:absolute;left:60px;top:170px;width:170px"><div class="h Z" style="top:940px;font-size:150px;line-height:1.05">{big}</div><div class="sub" style="top:1165px;font-size:48px">{line}<br><b class="y">مخيم الشتا من <span class="ltr">28/12</span></b> · ابتدائي وإعدادي</div><div class="cta">سجّلوا هسا عالواتساب<span>0546111668</span></div><div class="sub" style="top:1645px;font-size:40px">معهد رُوّاد · دبورية</div></div>'
 R='/home/claude/ruwad-media/camps/winter-2026/lab/raw-all'
 svg=lambda b,t=560,h=540:f'<svg style="position:absolute;left:90px;top:{t}px" width="900" height="{h}" viewBox="0 0 900 540">{b}</svg>'
 bulb=lambda x,y,on:(f'<circle cx="{x}" cy="{y}" r="120" fill="#FFD84D" opacity=".28"/>' if on else '')+f'<circle cx="{x}" cy="{y}" r="62" fill="{"#FFD84D" if on else "#39615c"}" stroke="#fff" stroke-width="7"/><path d="M{x-22} {y+10} l14 -26 l14 26 l14 -26" fill="none" stroke="{"#a86a00" if on else "#9fd0c9"}" stroke-width="6"/><rect x="{x-28}" y="{y+58}" width="56" height="40" rx="8" fill="#9fd0c9"/>'
@@ -46,7 +46,7 @@ H='''<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><link 
 L=lambda s:f'<span class="ltr">{s}</span>'
 H+=q('x','سؤال اليوم · علوم سادس','قلم مبري من الجهتين<br>بنص الدائرة… <span class="y">بتضوي؟</span>',pencil(0),['بتضوي','ما بتضوي','بس إذا القلم مبلول'])
 H+=a('x','<span class="g">أ</span> · <span class="g">بتضوي!</span>',pencil(1),'رصاص القلم مش رصاص، هو <b>غرافيت</b>.<br>مش معدن، ومع هيك بيوصّل الكهربا.<br>الخشب اللي حواليه عازل.<br><b>تنبيه:</b> بطارية صغيرة بس، ولا مرة بريزة البيت.','مين جاوب أ من أول مرة؟')
-H+=c('x','ضل <span class="y ltr">5</span> أيام','دوائر، لمبات وتجارب بإيديهم.','c3.jpg')
+H+=c('x','ضل <span class="y ltr">5</span> أيام','كهربا ساكنة، مغناطيس وتجارب كيميا.','c3.jpg')
 H+=q('y','سؤال اليوم · علوم سادس','مسمار + سلك + بطارية<br><span class="y">= شو؟</span>',nail(0),['مغناطيس','لمبة','ولا إشي'])
 H+=a('y','<span class="g">أ</span> · <span class="g">مغناطيس!</span>',nail(1),'التيار بيمرّ بالسلك الملفوف، فالمسمار الحديد<br>بيصير <b>مغناطيس كهربائي</b>.<br>قطعنا التيار؟ كل المشابك بتوقع.<br>لفّات أكثر = مغناطيس أقوى.','هيك الرافعات بتحمل حديد')
 H+=c('y','ضل <span class="y ltr">4</span> أيام','الليلة '+L('7')+': شو بيصير بعد '+L('3-2-1')+'؟','b1.jpg')
@@ -57,6 +57,6 @@ H+=c('z','ضل <span class="y ltr">3</span> أيام','الليلة '+L('7')+': 
 H+=q('u','سؤال اليوم · علوم سادس','بالشتا بتلمس الباب…<br><span class="y">وبتلسعك. ليش؟</span>',door,['المقبض ساخن','شحنات انتقلت من جسمك','المقبض مغناطيس'])
 H+=a('u','<span class="g">ب</span> · <span class="g">شحنات</span>',door,'جسمك جمّع <b>شحنات كهربا ساكنة</b>.<br>أول ما لمست المعدن، انتقلت فجأة للمقبض.<br>هاد اسمه <b>تفريغ كهربائي</b>،<br>وأحيانًا بتشوف شرارة صغيرة.','مين انلسع هالأسبوع؟')
 H+=c('u','ضل <span class="y">يومين</span>','كهربا ساكنة؟ بالمخيم بيجرّبوها عالبالون.','c4.jpg')
-H+=c('t','<span class="y">بكرا</span> بنبلّش','كيمياء · فيزياء · روبوتات · '+L('AI')+' · تحديات','c6.jpg')
+H+=c('t','<span class="y">بكرا</span> بنبلّش','كيمياء · فيزياء · روبوتات · تحديات','c6.jpg')
 H+='<script>document.getElementById(new URLSearchParams(location.search).get("s")).style.display="block";</script></body></html>'
 open('qday-camp.html','w').write(H)
