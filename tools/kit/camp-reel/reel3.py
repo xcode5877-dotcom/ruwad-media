@@ -36,6 +36,14 @@ R={
  dict(card=O+'ce.png',dur=3.6)],
  sfx=[('msg',0,.05),('msg',0,1.3),('fizz',1,0),('msg',2,.3),('msg',3,.3),('beeps',3,.6),('msg',4,.3),('chirp',4,.6),('msg',5,.3),('ding',5,.6)]),
 }
+R['ad-jaddeh']=dict(scenes=[
+ sc('a6.jpg',3.2,'d1',move='in',focus=[.55,.4],text_at=.05,overlays=[dict(p=O+'d1b.png',at=1.5)],fx=[glow([[.28,.375],[.345,.375]],r=.016,start=.2)]),
+ sc('a3.jpg',2.1,'d2',move='punch',focus=[.45,.45],flash=0,whip=1,fx=[glow([[.44,.56],[.5,.55],[.55,.55]],'#ffd84d',.018,.3)]),
+ sc('a4.jpg',2.1,'d3',move='pan',focus=[.5,.4],whip=-1,fx=[glow([[.43,.5]],'#6fe7ff',.02,.4),fx('sparks',.43,.5,color='#bff4ff',start=.4)]),
+ sc('a2.jpg',2.5,'d4',move='punch',focus=[.5,.42],whip=1,flash=.45,fx=[glow([[.5,.42],[.61,.42]],r=.04,start=.45),fx('sparks',.555,.4,color='#3ee08a',start=.45)]),
+ sc('b2.jpg',2.1,'d5',move='in',focus=[.52,.36],whip=-1,grow=[dict(box=[.24,.36,.45,.57],start=0,dur=.7,to=1.25),dict(box=[.42,.3,.62,.57],start=.1,dur=.8,to=1.28),dict(box=[.59,.38,.79,.57],start=.2,dur=.7,to=1.25)],fx=[fx('bubbles',.52,.48,width=.4,color='#ffffff')]),
+ dict(card=O+'de.png',dur=4.2)],
+ sfx=[('rain',0,0),('msg',0,.08),('msg',0,1.5),('beeps',1,.4),('zap',2,.4),('shim',3,.45),('ding',3,.45),('chirp',3,.9),('fizz',4,.05)])
 if name=='holidays':
     j=json.load(open(here+'/scenes-v2.json'))
     for s in j['scenes']:
