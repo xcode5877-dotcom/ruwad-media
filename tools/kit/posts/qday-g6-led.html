@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+.scene{position:absolute;left:0;right:0;height:400px}
+.bulb{position:absolute;top:0;width:300px;text-align:center}
+.lbl{margin-top:8px;font-weight:900;font-size:40px}
+.opt{font-size:44px}
+.mini{position:absolute;left:80px;right:80px;display:flex;gap:30px}
+.mbox{flex:1;border-radius:30px;background:rgba(10,30,28,.85);padding:26px 22px;text-align:center;font-weight:900;font-size:36px;line-height:1.45}
+.bar{display:flex;height:46px;border-radius:14px;overflow:hidden;margin:18px 0 10px;direction:ltr}
+.bar span{display:block;height:100%}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+</style></head><body><div class="bg"></div><div class="grid"></div>
+
+<svg width="0" height="0" style="position:absolute"><defs>
+<radialGradient id="glowO"><stop offset="0" stop-color="#FFB347" stop-opacity=".85"/><stop offset="1" stop-color="#FF7A1A" stop-opacity="0"/></radialGradient>
+<radialGradient id="glowW"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".8"/><stop offset="1" stop-color="#BFF7FF" stop-opacity="0"/></radialGradient>
+<g id="old">
+<circle cx="0" cy="-20" r="140" fill="url(#glowO)"/>
+<path d="M-70,-40 a70,70 0 1,1 140,0 c0,40 -28,55 -32,90 h-76 c-4,-35 -32,-50 -32,-90z" fill="#FFD58A" stroke="#0a1a18" stroke-width="6"/>
+<path d="M-20,40 L-20,-10 Q-10,-40 0,-10 Q10,-40 20,-10 L20,40" fill="none" stroke="#FF6A00" stroke-width="7"/>
+<rect x="-40" y="52" width="80" height="50" rx="8" fill="#9aa6a4" stroke="#0a1a18" stroke-width="6"/>
+</g>
+<g id="led">
+<circle cx="0" cy="-20" r="140" fill="url(#glowW)"/>
+<path d="M-70,-40 a70,70 0 1,1 140,0 c0,40 -28,55 -32,90 h-76 c-4,-35 -32,-50 -32,-90z" fill="#F4FBFF" stroke="#0a1a18" stroke-width="6"/>
+<rect x="-30" y="-30" width="60" height="16" rx="6" fill="#FFD84D"/>
+<rect x="-40" y="52" width="80" height="50" rx="8" fill="#9aa6a4" stroke="#0a1a18" stroke-width="6"/>
+</g>
+<g id="heat"><path d="M0,0 q16,-20 0,-40 q-16,-20 0,-40" fill="none" stroke="#FF5A5A" stroke-width="8" stroke-linecap="round"/></g>
+</defs></svg>
+
+<div class="slide" id="1"><div class="top" style="top:170px"><span class="tag">سؤال اليوم · علوم سادس</span><span class="num">1/3</span></div>
+<div class="h Z" style="top:260px;font-size:88px">لمبتين بيضووا <span class="y">نفس الضو</span><br>ليش القديمة <span class="r">بتحرق</span> الإيد؟</div>
+<div class="scene" style="top:600px">
+<div class="bulb" style="right:130px"><svg width="300" height="300" viewBox="-150 -170 300 300"><use href="#old"/>
+<use href="#heat" x="-105" y="-40"/><use href="#heat" x="105" y="-40"/><use href="#heat" x="0" y="-130"/></svg><div class="lbl r">القديمة</div></div>
+<div class="bulb" style="left:130px"><svg width="300" height="300" viewBox="-150 -170 300 300"><use href="#led"/></svg><div class="lbl g"><span class="ltr">LED</span></div></div>
+</div>
+<div class="opt" style="top:1050px"><i>أ</i><span>لأنها أكبر بس</span></div>
+<div class="opt" style="top:1225px"><i>ب</i><span>بتضيّع معظم الكهربا حرارة</span></div>
+<div class="opt" style="top:1400px"><i>ج</i><span>لأنه الـ<span class="ltr">LED</span> ما بدها كهربا</span></div>
+<div class="sub" style="top:1620px;color:#FFD84D;font-weight:900">جاوبوا قبل ما تقلبوا… الجواب بالستوري الجاي</div></div>
+
+<div class="slide" id="2"><div class="top" style="top:170px"><span class="tag">الجواب</span><span class="num">2/3</span></div>
+<div class="h Z" style="top:250px;font-size:96px"><span class="g">ب</span> · الكهربا بتروح <span class="r">حرارة</span></div>
+<div class="card" style="top:470px;text-align:center;font-size:42px">اللمبة بتحوّل طاقة الكهربا لـ<b>ضو</b> و<b>حرارة</b><br>السؤال: قدّيش من كل واحد؟</div>
+<div class="mini" style="top:770px">
+<div class="mbox" style="border:5px solid #FF5A5A"><span class="r">القديمة</span>
+<div class="bar"><span style="width:18%;background:#FFD84D"></span><span style="width:82%;background:#FF5A5A"></span></div>
+<span class="y">شوي ضو</span><br>و<span class="r">معظمها حرارة</span><br>ولهيك بتسخن كتير</div>
+<div class="mbox" style="border:5px solid #3EE08A"><span class="g ltr">LED</span>
+<div class="bar"><span style="width:80%;background:#FFD84D"></span><span style="width:20%;background:#FF5A5A"></span></div>
+<span class="y">معظمها ضو</span><br>وشوية حرارة<br><span class="g">بتوفّر كهربا</span></div>
+</div>
+<div class="card" style="top:1260px;text-align:center;font-size:40px;border-color:#FFD84D">الـ<span class="ltr">LED</span> كمان بدها كهربا<br>بس <b>ما بتضيّعها</b> حرارة</div>
+<div class="sub" style="top:1540px;color:#FFD84D;font-weight:900;font-size:48px">مين جاوب ب من أول مرة؟</div></div>
+
+<div class="slide" id="3"><div class="top" style="top:170px"><span class="tag">سجّلوا للفصل الثاني</span><span class="num">3/3</span></div>
+<div style="position:absolute;left:0;right:0;top:330px;text-align:center"><img src="logo-white.png" style="width:340px"></div>
+<div class="h Z" style="top:600px;font-size:90px">اليوم بلّش <span class="g">مخيم الشتا</span><br>والفصل الثاني <span class="y">جاي</span></div>
+<div class="card" style="top:930px"><b>فحص مبدئي مجاني</b> بيورجينا وين الضعف · خطة للفصل الثاني · <b>أسئلة جديدة كل مرة عالمنصة</b> · تقرير أخطاء · متابعة كل يوم · بوابة للأهل.</div>
+<div style="position:absolute;left:0;right:0;top:1330px;text-align:center"><span style="display:inline-block;background:#25D366;border-radius:999px;padding:18px 54px;font-family:L;font-weight:900;font-size:80px;direction:ltr">0546111668</span>
+<div style="margin-top:18px;font-weight:900;font-size:44px;color:#FFD84D">ابعتولنا «امتحان» عالواتساب</div>
+<div style="margin-top:14px;font-weight:700;font-size:38px;color:#9fd0c9">معهد رُوّاد · دبورية</div></div>
+</div>
+<script>const n=new URLSearchParams(location.search).get("s");document.getElementById(n).style.display="block";</script></body></html>
